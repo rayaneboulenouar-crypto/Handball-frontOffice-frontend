@@ -1,0 +1,98 @@
+/* =====================================================================
+   Pages intérieures : ajustements à la charte du site.
+   Chiffres et titres de cartes en condensé italique, petits libellés en
+   capitales, boutons rectangulaires, visuels sur fond gris clair.
+   Chargé en dernier (après pages.css et api.css).
+   ===================================================================== */
+
+/* ---------- En-tête de page ---------- */
+.ph{border-bottom:1px solid var(--line);margin-bottom:0}
+.ph__crumb{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;gap:8px}
+.ph__row{padding-top:36px;padding-bottom:48px}
+.ph .bl-title:not(#_){font-size:clamp(3.4rem,8.6vw,8rem)}
+.sec{padding:88px 0}
+.sec--dark{background:var(--bg2)}
+
+/* Titres de section */
+.sh{gap:12px}
+.sh h2:not(#_){font-size:clamp(34px,4.4vw,60px);max-width:18ch}
+.sh__label,.sb__txt small,.perks__item b,.team__sched h4,.hours h4,.keepers__item small,.vals__item small,.ccards__item small,.hp__star-txt small,.pc__txt small,.nx__top,.tbl th,.fx__match small,.team__facts dt,.field>span,.pd__label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.sh__label{color:var(--red)}
+
+/* ---------- Chiffres et grands textes en condensé ---------- */
+.nums__item b,.tl__year,.team__num,.staff__ini,.keepers__item b,.lead__val,.nx__teams strong,.cdn b,.fx__score b,.fees__item b,.pd__price,.cd__total b,.si__word,.cta__track,.partners__item{font-family:var(--dsp);font-style:italic;font-weight:800;letter-spacing:0}
+.nums__item{border-top:3px solid var(--red)}
+.nums__item b{font-size:clamp(56px,7vw,104px)}
+.tl__year{font-size:clamp(48px,6vw,84px)}
+.lead__val{font-size:32px}
+.nx__teams strong{text-transform:uppercase;font-size:clamp(36px,6vw,84px)}
+.fx__score b{font-size:28px}
+.fees__item b{font-size:52px}
+.pd__price{font-size:36px}
+.cd__total b{font-size:30px}
+.partners__item{font-size:24px;text-transform:uppercase}
+.statement__txt{font-weight:600;letter-spacing:-.03em}
+
+/* Titres de cartes */
+.vals__item h3,.fees__item h3,.perks__item h3,.tl__item h3{font-family:var(--dsp);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:0;line-height:.95}
+.vals__item h3{font-size:34px}
+.fees__item h3{font-size:30px}
+.perks__item h3{font-size:24px}
+.tl__item h3{font-size:28px}
+.lead__who strong,.fx__match strong,.stafflist strong,.team__facts dd,.staff__item h3,.pc__txt h3,.ccards__item strong,.keepers__item strong,.cd__info strong,.fx__when b{font-weight:700}
+.fx__match strong{text-transform:uppercase;font-family:var(--dsp);font-style:italic;font-weight:800;font-size:24px;letter-spacing:0}
+.stafflist strong{font-family:var(--dsp);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:0;font-size:clamp(24px,2.6vw,34px)}
+
+/* Cartes : sans ombre, coins carrés, fond gris clair */
+.vals__item,.keepers__item,.fees__item,.ccards__item{border:0;background:var(--soft)}
+.vals__item:hover,.fees__item:hover{box-shadow:none}
+.fees__item.is-hl{background:var(--red)}
+.fees__item ul{border-top-color:rgba(0,0,0,.08)}
+.ccards__item{z-index:0}
+
+/* ---------- Boutons ---------- */
+.btn-add,.cd__order,.btn-ghost,.cta__btn{font-family:var(--dsp);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.btn-add,.cd__order{font-size:20px}
+.btn-ghost{font-size:18px}
+.cta__btn{font-size:20px;color:var(--red);padding:14px 26px}
+.cta__btn:hover{background:var(--ink);color:#fff;transform:none}
+.sb__cta{display:inline-flex;align-items:center;margin-top:24px;height:46px;padding:0 22px;background:var(--red);color:#fff;border:0;font-family:var(--dsp);font-style:italic;font-weight:800;font-size:19px;text-transform:uppercase;transition:background .2s}
+.sb:hover .sb__cta{background:var(--red-d);color:#fff}
+
+/* Bandeau CTA */
+.cta h2:not(#_){font-size:clamp(42px,6.4vw,96px);max-width:14ch}
+.cta__track{color:rgba(0,0,0,.12)}
+
+/* ---------- Boutique et produits ---------- */
+.pc__img,.sb__img,.pd__main,.cd__img,.pd__thumbs button{border:0;background:var(--soft)}
+.pa--photo{background:var(--soft)}
+.pc__badge{background:var(--red);font-weight:800;text-transform:uppercase}
+.pc__txt{gap:4px;padding-top:14px}
+.pc__txt>span{font-weight:600;color:var(--mute)}
+.shop-bar{border-top:0;border-bottom:0;padding-bottom:0}
+.sizes button{font-weight:600}
+.sizes button.is-on{background:var(--ink)}
+
+/* ---------- Rencontres : prochain match sur fond noir ---------- */
+.nx{background:#0b0b0b}
+.nx::after{right:-12%;top:-30%;bottom:-30%;width:36%;aspect-ratio:auto;border:0;border-radius:0;background:linear-gradient(135deg,var(--red),var(--red-d));transform:skewX(-14deg)}
+.nx>*{position:relative;z-index:1}
+.cdn div{background:rgba(255,255,255,.08)}
+.tbl-wrap{border:0;padding:0;background:none}
+.tbl th{color:var(--mute)}
+.pill{font-weight:800;text-transform:uppercase}
+
+/* ---------- Formulaires ---------- */
+.field>span{color:var(--ink2)}
+.field input,.field select,.field textarea{background:#fff}
+
+/* ---------- Panier ---------- */
+.cd-bd{background:rgba(0,0,0,.5);backdrop-filter:none;-webkit-backdrop-filter:none}
+.cd{border-left:0}
+.cd__x{border-radius:0}
+
+@media (max-width:700px){
+  .ph__row{padding-top:24px;padding-bottom:36px}
+  .sec{padding:64px 0}
+  .fx__match strong{font-size:20px}
+}
