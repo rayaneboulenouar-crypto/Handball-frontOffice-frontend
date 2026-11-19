@@ -3,7 +3,6 @@
 export * from "./content.js";
 export const TEAMS = [
   { title: "Seniors", subtitle: "Seniors hommes · Nationale", image: "/images/seniors-h.jpg", tint: "#8a0f0b" },
-  { title: "Séniors F", subtitle: "Seniors femmes · Nationale", image: "/images/seniors-f.jpg", tint: "#e10600" },
   { title: "U18", subtitle: "Moins de 18 ans", image: "/images/u18.jpg", tint: "#2b2b2d" },
   { title: "U15", subtitle: "Moins de 15 ans", image: "/images/u15.jpg", tint: "#b3322c" },
   { title: "École", subtitle: "École de handball · 6 à 11 ans", image: "/images/ecole.jpg", tint: "#4a4a4c" },
@@ -17,17 +16,19 @@ export const STATS = [
   { value: 92, label: "Taux de présence aux matchs", unit: "%", col: 4, row: 2, dark: true },
 ];
 
+// Joueurs seniors hommes 2026-2027 (photos du club).
+// À COMPLÉTER : remplacer "Joueur n°X" par le nom, et "Joueur de champ" par le poste (Arrière, Ailier, Pivot…).
+// Le numéro affiché sur la carte est lu dans `discipline` ("… · n°89").
 export const PLAYERS = [
-  { name: "Youssef Benali", discipline: "Gardien · n°1", group: "Seniors G", tint: "#8a0f0b", image: "/images/p1.jpg", bio: "Capitaine depuis trois saisons. Arrête un penalty sur deux et parle à toute la défense pendant les 60 minutes." },
-  { name: "Omar Tazi", discipline: "Arrière gauche · n°9", group: "Seniors G", tint: "#2b2b2d", image: "/images/p2.jpg", bio: "Tir de loin redoutable, meilleur buteur du club deux années de suite." },
-  { name: "Reda Alaoui", discipline: "Ailier droit · n°11", group: "Seniors G", tint: "#b3322c", image: "/images/p3.jpg", bio: "Le plus rapide de l’effectif. Marque la moitié de ses buts en contre-attaque." },
-  { name: "Salma Idrissi", discipline: "Pivot · n°7", group: "Seniors F", tint: "#e10600", image: "/images/p4.jpg", bio: "Occupe l’axe de la défense adverse et ne recule jamais. Élue joueuse du mois quatre fois." },
-  { name: "Hajar Berrada", discipline: "Demi-centre · n°10", group: "Seniors F", tint: "#4a4a4c", image: "/images/p5.jpg", bio: "Chef d’orchestre de l’équipe : elle voit la passe avant tout le monde." },
-  { name: "Nada Lahlou", discipline: "Gardienne · n°16", group: "Seniors F", tint: "#6b1210", image: "/images/p6.jpg", bio: "Arrivée des jeunes du club, elle est titulaire depuis deux saisons." },
-  { name: "Ayman Chraibi", discipline: "Arrière · n°8", group: "Jeunes", tint: "#c0392b", image: "/images/p7.jpg", bio: "Capitaine des U18, il s’entraîne déjà avec les seniors le week-end." },
-  { name: "Rania Fassi", discipline: "Ailière · n°5", group: "Jeunes", tint: "#2b2b2d", image: "/images/p8.jpg", bio: "Championne régionale U15. Ne rate jamais une séance." },
+  { name: "Joueur n°89", discipline: "Joueur de champ · n°89", group: "Joueurs de champ", tint: "#b8400e", image: "/images/p1.jpg", bio: "" },
+  { name: "Gardien n°12", discipline: "Gardien de but · n°12", group: "Gardiens", tint: "#3b1f6b", image: "/images/p5.jpg", bio: "" },
+  { name: "Joueur n°13", discipline: "Joueur de champ · n°13", group: "Joueurs de champ", tint: "#b8400e", image: "/images/p2.jpg", bio: "" },
+  { name: "Gardien n°95", discipline: "Gardien de but · n°95", group: "Gardiens", tint: "#3b1f6b", image: "/images/p6.jpg", bio: "" },
+  { name: "Joueur n°14", discipline: "Joueur de champ · n°14", group: "Joueurs de champ", tint: "#b8400e", image: "/images/p3.jpg", bio: "" },
+  { name: "Joueur n°8", discipline: "Joueur de champ · n°8", group: "Joueurs de champ", tint: "#b8400e", image: "/images/p7.jpg", bio: "" },
+  { name: "Joueur n°33", discipline: "Joueur de champ · n°33", group: "Joueurs de champ", tint: "#b8400e", image: "/images/p4.jpg", bio: "" },
 ];
-export const PLAYER_FILTERS = ["Seniors G", "Seniors F", "Jeunes", "Tous"];
+export const PLAYER_FILTERS = ["Gardiens", "Joueurs de champ", "Tous"];
 
 export const STEPS = [
   { title: "Contactez-nous.", text: "Un message avec le nom, l’âge et la catégorie souhaitée. On répond sous deux jours.", image: "/images/s1.jpg", tint: "#8a0f0b" },

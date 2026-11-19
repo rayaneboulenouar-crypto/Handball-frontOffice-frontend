@@ -4,14 +4,12 @@ import { blogApi, shopApi } from "../api.js";
 import useApi from "../hooks/useApi.js";
 import { ago, author, tint } from "../blog.js";
 import { priceRange, visual } from "../shop.js";
-import { FIXTURES, PLAYERS, STATS, TEAMS } from "../data.js";
+import { club, FIXTURES, PLAYERS, STATS, TEAMS, US } from "../data.js";
+import Crest from "./Crest.jsx";
 import ProductArt from "./ProductArt.jsx";
 
 export const Chevron = () => <svg className="chev-r" viewBox="0 0 8 12" aria-hidden="true"><polyline points="2 1 7 6 2 11" /></svg>;
 const hide = (e) => (e.currentTarget.style.display = "none");
-const US = "ASS Handball";
-const short = (t) => (t === US ? "Salé" : t.replace(/ (HB|AC)$/, ""));
-const crest = (t) => (t === US ? "ASS" : t.split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase());
 
 /** Titre de section : "ACTUALITÉ / VOIR TOUT >" */
 export function Head({ title, to, more = "Voir tout", children }) {
@@ -55,7 +53,7 @@ export function Rail({ children, start = 0, className = "" }) {
 export function HomeHero() {
   return (
     <section className="hh" id="accueil">
-      <img src="/hero-background.png" alt="" className="hh__bg" onError={hide} />
+      <img src="/hero-background.jpeg" alt="" className="hh__bg" onError={hide} />
       <div className="hh__art" aria-hidden="true">
         <span className="hh__ghost">ASS</span>
         <i className="hh__slash" />
@@ -63,7 +61,7 @@ export function HomeHero() {
       <img src="/athlte.png" alt="" className="hh__player" onError={hide} />
       <div className="hh__in">
         <small className="hh__kicker">Saison 2026-2027 · Inscriptions ouvertes</small>
-        <h1>Tous derrière l’ASS&nbsp;!<br />L’esprit collectif.</h1>
+        <h1>Tous derrière <span className="hh__nowrap">l’ASS&nbsp;!</span></h1>
         <div className="hh__links">
           <Link to="/rencontres" className="hh__lire">Le calendrier<Chevron /></Link>
           <Link to="/rejoindre" className="hh__lire">Séance d’essai gratuite<Chevron /></Link>
@@ -95,12 +93,12 @@ export function Calendar() {
             <article key={i} className={`mc cut ${m.upcoming ? "is-up" : ""}`}>
               <header>
                 <b className="tag">{m.comp.split(" · ")[0].replace("Championnat", "Champ.")}</b>
-                <span>{m.date} {m.time}</span>
+                <span>{m.date}{m.time && ` · ${m.time}`}</span>
               </header>
               {[m.home, m.away].map((t, k) => (
                 <div key={t} className={`mc__team ${t === US ? "is-us" : ""}`}>
-                  <i className="crest">{crest(t)}</i>
-                  <strong>{short(t)}</strong>
+                  <Crest team={t} />
+                  <strong>{club(t).short}</strong>
                   {m.score && <em className={(k === 0 ? m.score[0] > m.score[1] : m.score[1] > m.score[0]) ? "is-w" : ""}>{m.score[k]}</em>}
                 </div>
               ))}
@@ -216,7 +214,7 @@ export function ShopRow() {
 
 /* ---------- Nos équipes : tuiles avec titre en surimpression ---------- */
 const slug = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-");
-const TEAM_LINK = { "Seniors": "seniors-hommes", "Séniors F": "seniors-femmes", "École": "ecole-de-handball" };
+const TEAM_LINK = { "Seniors": "seniors-hommes", "École": "ecole-de-handball" };
 export function TeamTiles() {
   return (
     <section className="wrap2 sec2" id="equipes">
@@ -282,7 +280,7 @@ export function JoinBanner() {
     <section className="wrap2 sec2">
       <div className="join cut">
         <span className="join__ghost" aria-hidden="true">Rejoins</span>
-        <i className="join__slash" aria-hidden="true" />
+        <i className="join__slash" aria-hidden="true"><span className="join__photo" /></i>
         <div className="join__txt">
           <h2>Rejoins l’ASS et entre dans le collectif</h2>
           <p>Contacte-nous, viens à une séance d’essai, reçois ton maillot : tu joues dès la prochaine journée.</p>

@@ -5,15 +5,12 @@ import TeamRoster from "../components/TeamRoster.jsx";
 
 const SCORERS = [
   { name: "Omar Tazi", team: "Seniors hommes", goals: 54 },
-  { name: "Salma Idrissi", team: "Seniors femmes", goals: 47 },
   { name: "Reda Alaoui", team: "Seniors hommes", goals: 41 },
-  { name: "Hajar Berrada", team: "Seniors femmes", goals: 36 },
   { name: "Ayman Chraibi", team: "U18", goals: 33 },
 ];
 
 const KEEPERS = [
   { name: "Youssef Benali", team: "Seniors hommes", value: 38, unit: "%" },
-  { name: "Nada Lahlou", team: "Seniors femmes", value: 35, unit: "%" },
 ];
 
 export default function Effectif() {
@@ -23,7 +20,7 @@ export default function Effectif() {
       <PageHero
         crumb="Effectif"
         lines={["L’effectif", "2026-2027."]}
-        intro="Gardiens, arrières, ailiers et pivots : découvrez les joueurs et joueuses qui portent le maillot rouge et noir cette saison. Cliquez sur une carte pour lire la fiche."
+        intro="Gardiens, arrières, ailiers et pivots : découvrez les joueurs qui portent le maillot rouge et noir cette saison. Cliquez sur une carte pour lire la fiche."
         meta={`${PLAYERS.length} joueurs à la une`}
       />
 

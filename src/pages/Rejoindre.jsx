@@ -4,7 +4,7 @@ import { Reveal } from "../hooks/reveal.jsx";
 import { PageHero, SectionHead } from "../components/Shared.jsx";
 import ProcessList from "../components/ProcessList.jsx";
 
-const CATS = ["École de hand (6 – 11 ans)", "U15 (13 – 14 ans)", "U18 (16 – 17 ans)", "Seniors hommes", "Seniors femmes", "Bénévole / parent"];
+const CATS = ["École de hand (6 – 11 ans)", "U15 (13 – 14 ans)", "U18 (16 – 17 ans)", "Seniors hommes","Bénévole / parent"];
 
 export function Faq({ items }) {
   const [open, setOpen] = useState(0);

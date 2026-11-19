@@ -424,3 +424,13 @@
   .pa__img{transform:none}
   .acc__body,.cd,.cd-bd,.pc__quick{transition:none}
 }
+
+/* ---- Blasons des clubs (Rencontres) ---- */
+.fx__match strong{display:flex;align-items:center;gap:10px}
+.fx__match .crest{width:28px;height:28px}
+.fx__empty{padding:24px 0;color:var(--mute)}
+.nx__teams{align-items:center}
+.nx__teams strong{display:inline-flex;align-items:center;gap:.3em}
+.nx__teams .crest{width:.9em;height:.9em;font-size:.16em}
+.tbl__team{display:inline-flex;align-items:center;gap:12px}
+.tbl .crest{width:28px;height:28px}

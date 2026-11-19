@@ -21,7 +21,6 @@ export const VALUES = [
 export const STAFF = [
   { name: "Karim El Fassi", role: "Président", tint: "#8a0f0b", image: "/images/staff1.jpg" },
   { name: "Mehdi Bennani", role: "Entraîneur seniors hommes", tint: "#2b2b2d", image: "/images/staff2.jpg" },
-  { name: "Leïla Amrani", role: "Entraîneure seniors femmes", tint: "#e10600", image: "/images/staff3.jpg" },
   { name: "Hicham Ouazzani", role: "Responsable formation", tint: "#4a4a4c", image: "/images/staff4.jpg" },
 ];
 
@@ -30,34 +29,92 @@ export const PARTNERS = ["Ville de Salé", "Atlas Sport", "Banque du Littoral", 
 // ---- Équipes ----
 export const TEAM_DETAILS = [
   { title: "Seniors hommes", league: "Division nationale", coach: "Mehdi Bennani", players: 18, ages: "18 ans et +", schedule: ["Lundi 19:30 – 21:30", "Mercredi 19:30 – 21:30", "Vendredi 19:00 – 21:00"], tint: "#8a0f0b", image: "/images/seniors-h.jpg", text: "L’équipe fanion du club, en tête du championnat après sept journées. Un groupe mêlant cadres expérimentés et jeunes issus de la formation." },
-  { title: "Seniors femmes", league: "Division nationale", coach: "Leïla Amrani", players: 16, ages: "18 ans et +", schedule: ["Mardi 19:30 – 21:30", "Jeudi 19:30 – 21:30"], tint: "#e10600", image: "/images/seniors-f.jpg", text: "Finalistes de la coupe la saison passée, les Salémies visent le podium avec une défense parmi les meilleures du pays." },
   { title: "U18", league: "Championnat régional", coach: "Hicham Ouazzani", players: 20, ages: "16 – 17 ans", schedule: ["Mardi 18:00 – 19:30", "Jeudi 18:00 – 19:30", "Samedi 10:00"], tint: "#2b2b2d", image: "/images/u18.jpg", text: "L’antichambre des seniors. Plusieurs joueurs s’entraînent déjà le week-end avec l’équipe première." },
   { title: "U15", league: "Championnat régional", coach: "Sara Tahiri", players: 22, ages: "13 – 14 ans", schedule: ["Lundi 17:30 – 19:00", "Mercredi 17:30 – 19:00"], tint: "#b3322c", image: "/images/u15.jpg", text: "Championnes régionales chez les filles, les U15 apprennent les bases tactiques et le jeu collectif." },
   { title: "École de handball", league: "Plateaux loisirs", coach: "Youssef Kettani", players: 120, ages: "6 – 11 ans", schedule: ["Mercredi 14:00 – 15:30", "Samedi 09:00 – 10:30"], tint: "#4a4a4c", image: "/images/ecole.jpg", text: "Jeux, motricité et premières passes : on découvre le handball en s’amusant, sans pression du résultat." },
 ];
 
 // ---- Rencontres ----
-export const FIXTURES = [
-  { date: "Sam. 23 nov.", time: "18:00", home: "ASS Handball", away: "Raja Agadir", comp: "Championnat · J9", place: "Salle Al Massira", upcoming: true, iso: "2026-11-23T18:00:00" },
-  { date: "Sam. 16 nov.", time: "16:30", home: "FUS Rabat", away: "ASS Handball", comp: "Championnat · J8", place: "Complexe Moulay Abdellah", upcoming: true, iso: "2026-11-16T16:30:00" },
-  { date: "Sam. 09 nov.", time: "18:00", home: "ASS Handball", away: "Wydad AC", comp: "Championnat · J7", place: "Salle Al Massira", score: [29, 25] },
-  { date: "Mer. 30 oct.", time: "19:00", home: "ASS Handball", away: "CODM Meknès", comp: "Coupe du Trône · 1/8", place: "Salle Al Massira", score: [33, 30] },
-  { date: "Sam. 26 oct.", time: "18:00", home: "ASS Handball", away: "Kénitra HB", comp: "Championnat · J6", place: "Salle Al Massira", score: [31, 27] },
-  { date: "Sam. 19 oct.", time: "17:00", home: "Tanger HB", away: "ASS Handball", comp: "Championnat · J5", place: "Tanger", score: [28, 30] },
-  { date: "Sam. 12 oct.", time: "18:00", home: "ASS Handball", away: "Mouloudia Oujda", comp: "Championnat · J4", place: "Salle Al Massira", score: [26, 26] },
-  { date: "Sam. 05 oct.", time: "16:00", home: "Raja Agadir", away: "ASS Handball", comp: "Championnat · J3", place: "Agadir", score: [27, 24] },
+// Championnat national Division 1 masculine 2026-2027, groupe Nord (programme officiel FRMHB).
+// 11 clubs : chaque journée, un club est exempt. Matchs aller : 21 nov. 2026 → 31 janv. 2027,
+// retour : 13 févr. → 25 avr. 2027. Les horaires et salles ne sont pas encore publiés par la fédération.
+
+export const US = "ASS Handball";
+export const COMPETITION = "Division 1 · Groupe Nord";
+
+/**
+ * Clubs du groupe. `logo` : fichier à déposer dans public/logos/ (PNG transparent conseillé).
+ * Tant que le fichier n'existe pas, le blason affiche les initiales `abbr`.
+ */
+export const CLUBS = {
+  [US]: { short: "Salé", abbr: "ASS", ar: "الجمعية السلاوية", city: "Salé", logo: "/logo.png" },
+  "USF Fès": { short: "USF Fès", abbr: "USF", ar: "الاتحاد الرياضي الفاسي", city: "Fès", logo: "/logos/usf-fes.png" },
+  "Renaissance Sportive de Zaïo": { short: "RS Zaïo", abbr: "RSZ", ar: "النهضة الرياضية لزايو", city: "Zaïo", logo: "/logos/rs-zaio.png" },
+  "Nojoum Yacoub El Mansour": { short: "Y. El Mansour", abbr: "NYM", ar: "نجوم يعقوب المنصور", city: "Rabat", logo: "/logos/yacoub-el-mansour.png" },
+  "Jamaâ Hay Mohammadi": { short: "Hay Mohammadi", abbr: "JHM", ar: "جماعة الحي المحمدي", city: "Casablanca", logo: "/logos/hay-mohammadi.png" },
+  "CODM Meknès": { short: "CODM Meknès", abbr: "CODM", ar: "النادي الرياضي المكناسي", city: "Meknès", logo: "/logos/codm-meknes.png" },
+  "Amal Guercif": { short: "Amal Guercif", abbr: "AG", ar: "أمل جرسيف", city: "Guercif", logo: "/logos/amal-guercif.png" },
+  "Chabab Riadi Ksar El Kébir": { short: "Ksar El Kébir", abbr: "CRK", ar: "الشباب الرياضي القصري", city: "Ksar El Kébir", logo: "/logos/chabab-ksar.png" },
+  "Espérance Sportive de Ouezzane": { short: "ES Ouezzane", abbr: "ESHO", ar: "الترجي الرياضي الوزاني", city: "Ouezzane", logo: "/logos/es-ouezzane.png" },
+  "CODER Errachidia": { short: "Errachidia", abbr: "CODER", ar: "نادي الرياضات الرشيدية", city: "Errachidia", logo: "/logos/coder-errachidia.png" },
+  "Hassania Guercif": { short: "HG Guercif", abbr: "HG", ar: "حسنية جرسيف", city: "Guercif", logo: "/logos/hassania-guercif.png" },
+};
+
+export const club = (name) => CLUBS[name] ?? { short: name, abbr: name.split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase() };
+
+const HOME_VENUE = "Salle Al Massira";
+
+/** [journée, week-end, samedi (ISO), domicile, extérieur]. L'équipe citée en premier reçoit. */
+const SCHEDULE = [
+  [1, "21–22 nov.", "2026-11-21", US, "USF Fès"],
+  [2, "28–29 nov.", "2026-11-28", "Renaissance Sportive de Zaïo", US],
+  // J3 (5–6 déc.) : AS Salé exempte
+  [4, "12–13 déc.", "2026-12-12", "Nojoum Yacoub El Mansour", US],
+  [5, "19–20 déc.", "2026-12-19", US, "Jamaâ Hay Mohammadi"],
+  [6, "26–27 déc.", "2026-12-26", "CODM Meknès", US],
+  [7, "2–3 janv.", "2027-01-02", US, "Amal Guercif"],
+  [8, "9–10 janv.", "2027-01-09", "Chabab Riadi Ksar El Kébir", US],
+  [9, "16–17 janv.", "2027-01-16", "Espérance Sportive de Ouezzane", US],
+  [10, "23–24 janv.", "2027-01-23", US, "CODER Errachidia"],
+  [11, "30–31 janv.", "2027-01-30", US, "Hassania Guercif"],
+  [12, "13–14 févr.", "2027-02-13", "USF Fès", US],
+  [13, "20–21 févr.", "2027-02-20", US, "Renaissance Sportive de Zaïo"],
+  // J14 (27–28 févr.) : AS Salé exempte
+  [15, "6–7 mars", "2027-03-06", US, "Nojoum Yacoub El Mansour"],
+  [16, "13–14 mars", "2027-03-13", "Jamaâ Hay Mohammadi", US],
+  [17, "20–21 mars", "2027-03-20", US, "CODM Meknès"],
+  [18, "27–28 mars", "2027-03-27", "Amal Guercif", US],
+  [19, "3–4 avr.", "2027-04-03", US, "Chabab Riadi Ksar El Kébir"],
+  [20, "10–11 avr.", "2027-04-10", US, "Espérance Sportive de Ouezzane"],
+  [21, "17–18 avr.", "2027-04-17", "CODER Errachidia", US],
+  [22, "24–25 avr.", "2027-04-24", "Hassania Guercif", US],
 ];
 
-export const STANDINGS = [
-  { team: "ASS Handball", p: 7, w: 5, d: 1, l: 1, gd: 21, pts: 18, us: true },
-  { team: "FUS Rabat", p: 7, w: 5, d: 0, l: 2, gd: 17, pts: 17 },
-  { team: "Wydad AC", p: 7, w: 4, d: 1, l: 2, gd: 9, pts: 16 },
-  { team: "Raja Agadir", p: 7, w: 4, d: 0, l: 3, gd: 6, pts: 15 },
-  { team: "Kénitra HB", p: 7, w: 3, d: 1, l: 3, gd: -2, pts: 14 },
-  { team: "Tanger HB", p: 7, w: 2, d: 1, l: 4, gd: -8, pts: 12 },
-  { team: "Mouloudia Oujda", p: 7, w: 1, d: 2, l: 4, gd: -15, pts: 11 },
-  { team: "CODM Meknès", p: 7, w: 1, d: 0, l: 6, gd: -28, pts: 9 },
-];
+/**
+ * Matchs de l'ASS, du plus récent au plus ancien.
+ * Pour saisir un résultat : ajouter `score: [buts domicile, buts extérieur]` au match.
+ * Pour fixer un horaire : `time: "18:00"` (active aussi le compte à rebours).
+ */
+const RESULTS = {};   // ex. { 1: { score: [29, 25], time: "18:00" } }
+
+export const FIXTURES = SCHEDULE.map(([round, date, day, home, away]) => ({
+  round,
+  date,
+  day,
+  home,
+  away,
+  comp: `Championnat · J${round}`,
+  place: home === US ? HOME_VENUE : club(home).city,
+  time: null,
+  ...RESULTS[round],
+}))
+  .map((m) => ({ ...m, upcoming: !m.score, iso: m.time ? `${m.day}T${m.time}:00` : null }))
+  .reverse();
+
+/** Classement : à mettre à jour après chaque journée (p = joués, gd = différence de buts). */
+export const STANDINGS = Object.keys(CLUBS)
+  .map((team) => ({ team, p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0, us: team === US }))
+  .sort((a, b) => b.pts - a.pts || b.gd - a.gd || Number(b.us) - Number(a.us) || club(a.team).short.localeCompare(club(b.team).short, "fr"));
 
 // ---- Tarifs ----
 export const price = (n) => `${n.toLocaleString("fr-FR")} MAD`;
